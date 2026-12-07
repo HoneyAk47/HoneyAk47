@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Awais Khalid, Data Engineer and Web Scraping Specialist"/>
+</p>
+
 <h1 align="center">Hi, I'm Awais Khalid 👋</h1>
 <h3 align="center">Data Engineer · Web Scraping & Data Automation Specialist</h3>
 
@@ -70,6 +74,27 @@ flowchart LR
 *The code lives in a private company repository. Happy to walk through the design in an interview.*
 
 **Also relevant to scraping infrastructure:** Zyte API and smart proxy (Amazon, Zillow) · rotating proxies · CAPTCHA handling (reCAPTCHA, hCaptcha, Turnstile, 2Captcha) · an AI audio-CAPTCHA solver with OpenAI Whisper · hidden-API reverse engineering · Selenium, SeleniumBase, undetected-chromedriver and Playwright · loading deduplicated data into PostgreSQL.
+
+---
+
+### 🧩 How I build production scrapers
+
+<p align="center">
+  <img src="assets/pipeline.svg" width="100%" alt="Pipeline: discover, fetch, parse, validate, load, recover"/>
+</p>
+
+| 100+ | 25+ | 1,035 | 8 h 15 m |
+|:---:|:---:|:---:|:---:|
+| scrapers built | US state portals | zip codes in one full-state run | one run, no errors |
+
+| Layer | What I use |
+|---|---|
+| 🌐 **IP and proxies** | Rotating proxies, Zyte smart proxy and API, and my own free-key IP-rotation layer (see above) |
+| 🧩 **CAPTCHA** | reCAPTCHA, hCaptcha and Cloudflare Turnstile through 2Captcha-style token flows, plus an AI audio-CAPTCHA solver with OpenAI Whisper |
+| 🕵️ **Browsers and fingerprints** | Selenium, SeleniumBase, undetected-chromedriver, Playwright, curl_cffi impersonation |
+| 🔌 **Hidden APIs** | Reverse-engineering the XHR, REST and GraphQL calls behind a page, so there is less to render and less to block |
+| 🛡️ **Resilience** | Retry queues, backoff, resumable runs, dry-run mode, logs that show exactly which version ran |
+| 🗄️ **Data quality** | Deduplication, change detection (a new status row only when the status really changes), idempotent PostgreSQL loads |
 
 ---
 

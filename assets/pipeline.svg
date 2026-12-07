@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Scraping pipeline: discover, fetch, parse, validate, load, monitor">
+  <style>
+    .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .h { font-size: 22px; font-weight: 700; fill: #EAF0F6; }
+    .d { font-size: 15px; fill: #BFD0E3; }
+    .n { font-size: 15px; font-weight: 700; fill: #4FD1B5; }
+    .flow { stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+  </style>
+  <rect width="1200" height="300" rx="18" fill="#0F1B2D"/>
+  <g stroke="#4FD1B5" stroke-width="3" fill="none">
+    <path class="flow" d="M185 130 L215 130"/>
+    <path class="flow" d="M385 130 L415 130"/>
+    <path class="flow" d="M585 130 L615 130"/>
+    <path class="flow" d="M785 130 L815 130"/>
+    <path class="flow" d="M985 130 L1015 130"/>
+  </g>
+  <g fill="#17283F" stroke="#2B4262" stroke-width="2">
+    <rect x="15" y="60" width="170" height="160" rx="14"/>
+    <rect x="215" y="60" width="170" height="160" rx="14"/>
+    <rect x="415" y="60" width="170" height="160" rx="14"/>
+    <rect x="615" y="60" width="170" height="160" rx="14"/>
+    <rect x="815" y="60" width="170" height="160" rx="14"/>
+    <rect x="1015" y="60" width="170" height="160" rx="14"/>
+  </g>
+  <g class="t">
+    <text class="n" x="100" y="92" text-anchor="middle">1</text>
+    <text class="h" x="100" y="126" text-anchor="middle">Discover</text>
+    <text class="d" x="100" y="160" text-anchor="middle">zip codes, APIs,</text>
+    <text class="d" x="100" y="182" text-anchor="middle">sitemaps</text>
+
+    <text class="n" x="300" y="92" text-anchor="middle">2</text>
+    <text class="h" x="300" y="126" text-anchor="middle">Fetch</text>
+    <text class="d" x="300" y="160" text-anchor="middle">IP rotation,</text>
+    <text class="d" x="300" y="182" text-anchor="middle">CAPTCHA, anti-bot</text>
+
+    <text class="n" x="500" y="92" text-anchor="middle">3</text>
+    <text class="h" x="500" y="126" text-anchor="middle">Parse</text>
+    <text class="d" x="500" y="160" text-anchor="middle">HTML, JSON,</text>
+    <text class="d" x="500" y="182" text-anchor="middle">hidden APIs</text>
+
+    <text class="n" x="700" y="92" text-anchor="middle">4</text>
+    <text class="h" x="700" y="126" text-anchor="middle">Validate</text>
+    <text class="d" x="700" y="160" text-anchor="middle">dedupe, change</text>
+    <text class="d" x="700" y="182" text-anchor="middle">detection</text>
+
+    <text class="n" x="900" y="92" text-anchor="middle">5</text>
+    <text class="h" x="900" y="126" text-anchor="middle">Load</text>
+    <text class="d" x="900" y="160" text-anchor="middle">PostgreSQL upserts,</text>
+    <text class="d" x="900" y="182" text-anchor="middle">dry-run mode</text>
+
+    <text class="n" x="1100" y="92" text-anchor="middle">6</text>
+    <text class="h" x="1100" y="126" text-anchor="middle">Recover</text>
+    <text class="d" x="1100" y="160" text-anchor="middle">retry queue,</text>
+    <text class="d" x="1100" y="182" text-anchor="middle">logs, backoff</text>
+
+    <text class="d" x="600" y="266" text-anchor="middle">Every stage is built to be re-run safely: nothing is skipped, nothing is written twice.</text>
+  </g>
+</svg>
