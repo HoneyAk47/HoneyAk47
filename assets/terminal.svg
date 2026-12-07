@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 488" width="1200" height="488" role="img" aria-label="Animated terminal replay of a scraper run: IP rotation, an HTTP 400 handled, and the run finishing without errors">
+<style>
+.m{font-family:'Cascadia Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:20px}
+@keyframes l0{0%{opacity:0}3.99%{opacity:0}5.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l0{opacity:0;animation:l0 20.0s infinite}
+@keyframes l1{0%{opacity:0}13.99%{opacity:0}15.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l1{opacity:0;animation:l1 20.0s infinite}
+@keyframes l2{0%{opacity:0}23.99%{opacity:0}25.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l2{opacity:0;animation:l2 20.0s infinite}
+@keyframes l3{0%{opacity:0}33.99%{opacity:0}35.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l3{opacity:0;animation:l3 20.0s infinite}
+@keyframes l4{0%{opacity:0}43.99%{opacity:0}45.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l4{opacity:0;animation:l4 20.0s infinite}
+@keyframes l5{0%{opacity:0}53.99%{opacity:0}55.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l5{opacity:0;animation:l5 20.0s infinite}
+@keyframes l6{0%{opacity:0}63.99%{opacity:0}65.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l6{opacity:0;animation:l6 20.0s infinite}
+@keyframes l7{0%{opacity:0}73.99%{opacity:0}75.00%{opacity:1}90%{opacity:1}95%{opacity:0}100%{opacity:0}} .l7{opacity:0;animation:l7 20.0s infinite}
+.cur{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+</style>
+<rect width="1200" height="488" rx="16" fill="#0F1B2D"/>
+<rect width="1200" height="48" rx="16" fill="#17283F"/><rect y="32" width="1200" height="16" fill="#17283F"/>
+<circle cx="32" cy="24" r="7" fill="#F06250"/><circle cx="56" cy="24" r="7" fill="#E8A33D"/><circle cx="80" cy="24" r="7" fill="#4FD1B5"/>
+<text class="m" x="600" y="30" text-anchor="middle" font-size="16" fill="#BFD0E3">scraper@vm: ~/nc  (shortened replay of a real run log)</text>
+<text class="m l0" x="48" y="128"><tspan fill="#4FD1B5">$ </tspan><tspan fill="#EAF0F6">python scraper.py --zips 1035 --dry-run</tspan></text>
+<text class="m l1" x="48" y="168"><tspan fill="#BFD0E3">Processing zip 301 of 1035 (27705)</tspan></text>
+<text class="m l2" x="48" y="208"><tspan fill="#BFD0E3">zip 27705 returned 300 rows (truncated); also searching it per classification (31)</tspan></text>
+<text class="m l3" x="48" y="248"><tspan fill="#E8A33D">key 7/42 sent 25 requests; moving to the next IP before the portal limits it</tspan></text>
+<text class="m l4" x="48" y="288"><tspan fill="#E8A33D">HTTP 400 on the previous IP, key 11/42 got through; the rejected IP rests for 180 s</tspan></text>
+<text class="m l5" x="48" y="328"><tspan fill="#BFD0E3">Processing zip 302 of 1035 (27706)</tspan></text>
+<text class="m l6" x="48" y="368"><tspan fill="#6F86A3">...</tspan></text>
+<text class="m l7" x="48" y="408"><tspan fill="#4FD1B5">Completed scrape across 1035 zip codes. Scraper finished successfully in 29712s</tspan></text>
+<rect class="cur" x="48" y="434" width="12" height="22" fill="#4FD1B5"/>
+</svg>
