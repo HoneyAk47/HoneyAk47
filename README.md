@@ -26,6 +26,53 @@
 
 ---
 
+### ⭐ Featured work: free IP rotation for rate-limited portals
+
+<p align="center">
+  <img src="assets/rotate.gif" width="640" alt="Animation: a scraper sends 25 searches through one IP, then moves to the next key"/>
+</p>
+
+A US state licensing portal blocks any IP after about **29 searches** (it answers HTTP 400, not the usual 429). Covering **1,035 zip codes** meant thousands of searches, which one IP can never finish. Instead of paying for residential proxies, I built a **self-managing IP-rotation layer** on free Outline (Shadowsocks) keys. It is a beta of a residential-proxy alternative.
+
+```mermaid
+flowchart LR
+    A["Fetch free keys<br/>(background workers)"] --> B["Test every key on<br/>the real portal"]
+    B --> C["Rotation pool"]
+    C --> D["Scraper: 25 requests<br/>per IP, then the next"]
+    D -- "HTTP 400 / 429" --> E["Repeat on another IP"]
+    D -- "search fails" --> F["Re-queue at the end"]
+    F --> D
+```
+
+| | Before | Now |
+|---|---|---|
+| **Runtime** | 1–2 days, split between two people on local machines | **8 h 15 m**, one automatic run on a VM |
+| **Errors** | Failed after about 20 zip codes, restarted by hand | **None**, all 1,035 zip codes completed |
+| **Proxy cost** | Paid residential proxy | **None** |
+
+<details>
+<summary><b>Problems I hit and how I solved them</b></summary>
+
+| Problem | Fix |
+|---|---|
+| IP blocked after ~29 requests, with an unusual 400 instead of 429 | Rotate **before** the limit (25 per IP); if blocked anyway, repeat the request on the next IP and rest the blocked one |
+| Free keys die within hours; in one test only 1 of 56 worked on the portal | Test every key on the **real portal** first; dead keys back off (15 min, doubling, up to 6 h); new keys are fetched every 10 minutes |
+| The key-list website was very slow (25–90 s per page) | Fetched in the background with parallel workers, so the scraper never waits |
+| Early runs stopped halfway | The run **never stops**: it waits, fetches fresh keys and carries on |
+| `Too many open files` crash from unclosed connections | Closed adapters and processes on every switch; the open-file count stayed flat for the whole 8-hour run |
+| A failed search meant missing data | **Retry queue**: failures go to the end of the line and are retried, so no search is skipped |
+| Two extra key types (VLESS, Trojan) | Tested 72+ keys, none worked on the portal, so I removed them and kept the design simple |
+
+</details>
+
+**Highlights:** zero-setup on a VM or Docker (downloads and SHA-256-verifies the proxy client, installs what it needs) · same behaviour for dry runs and database runs · polite by design: a fixed, low request count per IP.
+**Stack:** Python · requests + PySocks · shadowsocks-rust · BeautifulSoup · Docker · PostgreSQL.
+*The code lives in a private company repository. Happy to walk through the design in an interview.*
+
+**Also relevant to scraping infrastructure:** Zyte API and smart proxy (Amazon, Zillow) · rotating proxies · CAPTCHA handling (reCAPTCHA, hCaptcha, Turnstile, 2Captcha) · an AI audio-CAPTCHA solver with OpenAI Whisper · hidden-API reverse engineering · Selenium, SeleniumBase, undetected-chromedriver and Playwright · loading deduplicated data into PostgreSQL.
+
+---
+
 ### 🛠️ Tech stack
 
 **Scraping & Crawling**
@@ -89,6 +136,7 @@
 - Develop and maintain automated data pipelines using Scrapy and Selenium to extract, transform and deliver large-scale structured data.
 - Scrape protected government and business portals — handling CAPTCHAs, sessions and anti-bot measures — and load results into PostgreSQL.
 - Build data-mapping workflows and automation scripts for business use cases, working with a professional remote team.
+- Built a self-managing **free IP-rotation layer** for a rate-limited government portal: a full-state run went from 1–2 days (two people, frequent errors) to one 8-hour run with no errors and no paid proxy.
 
 **GulzarSoft Click — Web Scraping Engineer**
 - Developed and optimised scraping pipelines with Scrapy, Selenium and APIs for e-commerce, real-estate and directory sites.
