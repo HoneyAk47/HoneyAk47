@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|
 | **Runtime** | 1–2 days, split between two people on local machines | **8 h 15 m**, one automatic run on a VM |
 | **Errors** | Failed after about 20 zip codes, restarted by hand | **None**, all 1,035 zip codes completed |
-| **Proxy cost** | Paid residential proxy | **None** |
+| **Proxy cost** | Paid residential proxy | **None** for this portal (it only limits requests per IP) |
 
 <details>
 <summary><b>Problems I hit and how I solved them</b></summary>
